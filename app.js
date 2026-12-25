@@ -1,36 +1,24 @@
 const $ = id => document.getElementById(id);
-const sizes = [25, 20, 15, 10, 5], MAX = 6;
-let plates = [25, 15, 10];
-const lines = [
-  [20, 'Len os. Takto tu začína každý.'],
-  [50, 'Pekný začiatok. Technika je teraz dôležitejšia než váha.'],
-  [90, 'Toľko váži dospelý človek.'],
-  [139, 'Už sa patrí poriadne rozcvičiť.'],
-  [199, 'Toto už chce pás a niekoho, kto istí.'],
-  [Infinity, 'Najprv sa nám predstavte, prosím.']
+const kinds = [
+  ['sila', 'Štyri stojany, dve lavičky a jednoručky do 50 kíl.', 'Kedykoľvek, keď je otvorené.', 'Rad ťažkých jednoručiek v teplom svetle'],
+  ['kondicia', 'Laná, veslo a krátke kolá. Tempo si určíte sami.', 'Utorok a štvrtok o 18:00.', 'Žena cvičí s ťažkým lanom pri bielej stene'],
+  ['box', 'Vrecia, lapy a ring. Rukavice na začiatok požičiame.', 'Pondelok a streda o 19:00.', 'Rozhodca dvíha ruku víťaza v ringu'],
+  ['trener', 'Hodina jeden na jedného. Plán dostanete domov.', 'Čas si dohodnete spolu.', 'Muž cvičí so závesným popruhom']
 ];
-function draw(added) {
-  document.querySelectorAll('.side').forEach(s => s.replaceChildren(...plates.map((k, i) => {
-    const d = document.createElement('div');
-    d.className = `plate k${k}` + (added && i === plates.length - 1 ? ' new' : ''); return d;
-  })));
-  const kg = 20 + 2 * plates.reduce((a, b) => a + b, 0);
-  $('kg').textContent = kg + ' kg';
-  $('say').textContent = lines.find(l => kg <= l[0])[1];
-  const full = plates.length >= MAX;
-  $('hint').textContent = full ? 'Os je plná, najprv niečo zložte' : 'Pridajte kotúče na obe strany';
-  document.querySelectorAll('#plates button').forEach(b => b.disabled = full);
-  $('off').disabled = $('clear').disabled = !plates.length;
-}
-sizes.forEach(k => {
-  const b = document.createElement('button');
-  b.className = 'c' + k; b.textContent = k; b.setAttribute('aria-label', `Pridať 2 × ${k} kg`);
-  b.onclick = () => { if (plates.length < MAX) { plates.push(k); draw(true); } };
-  $('plates').append(b);
+const stage = $('stage'), words = [...$('words').children];
+const photos = kinds.map(([file, , , alt], i) => {
+  if (!i) return stage.firstElementChild;
+  const im = new Image(); im.src = `img/${file}.jpg`; im.alt = alt; stage.append(im); return im;
 });
-$('off').onclick = () => { plates.pop(); draw(); };
-$('clear').onclick = () => { plates = []; draw(); };
-draw();
+function pick(i) {
+  words.forEach((w, n) => w.setAttribute('aria-pressed', n === i));
+  photos.forEach((p, n) => { p.classList.toggle('on', n === i); p.setAttribute('aria-hidden', n !== i); });
+  $('what').textContent = kinds[i][1]; $('when').textContent = kinds[i][2];
+  $('kind').selectedIndex = i;
+}
+words.forEach((w, i) => w.onclick = () => pick(i));
+const start = new URLSearchParams(location.search).get('k');
+pick(/^[0-3]$/.test(start) ? +start : 0);
 
 function openText(now) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bratislava', weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
