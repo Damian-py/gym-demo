@@ -1,9 +1,9 @@
 const $ = id => document.getElementById(id);
 const kinds = [
   ['sila', 'Štyri stojany, dve lavičky a jednoručky do 50 kíl.', 'Kedykoľvek, keď je otvorené.', 'Rad ťažkých jednoručiek v teplom svetle'],
-  ['kondicia', 'Laná, veslo a krátke kolá. Tempo si určíte sami.', 'Utorok a štvrtok o 18:00.', 'Žena cvičí s ťažkým lanom pri bielej stene'],
-  ['box', 'Vrecia, lapy a ring. Rukavice na začiatok požičiame.', 'Pondelok a streda o 19:00.', 'Rozhodca dvíha ruku víťaza v ringu'],
-  ['trener', 'Hodina jeden na jedného. Plán dostanete domov.', 'Čas si dohodnete spolu.', 'Muž cvičí so závesným popruhom']
+  ['bicykle', 'Bicykle, laná a krátke kolá. Tempo si určíte sami.', 'Utorok a štvrtok o 18:00.', 'Rad bicyklov a stojan s činkou vo svetlej hale'],
+  ['ring', 'Vrecia, lapy a ring. Rukavice na začiatok požičiame.', 'Pondelok a streda o 19:00.', 'Boxer zozadu so zdvihnutými zabandážovanými rukami'],
+  ['cinka', 'Hodina jeden na jedného. Plán dostanete domov.', 'Čas si dohodnete spolu.', 'Naložená činka na zemi, za ňou stojí tréner']
 ];
 const stage = $('stage'), words = [...$('words').children];
 const photos = kinds.map(([file, , , alt], i) => {
